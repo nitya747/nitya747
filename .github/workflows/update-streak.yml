@@ -15,10 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch latest streak stats
-        run: |
-          mkdir -p .github/assets
-          curl -o .github/assets/streak-stats.svg "https://streak-stats.demolab.com/?user=nitya747&background=0d0b12&ring=a855f7&fire=ec4899&currStreakNum=ec4899&sideNums=ffffff&currStreakLabel=a855f7&sideLabels=a855f7&dates=f4dcff&stroke=2a1c3c&hide_border=true"
+      - name: Generate streak card
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: nitya747
+        run: node .github/scripts/streak.mjs
 
       - name: Commit and push changes
         run: |

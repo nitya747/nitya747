@@ -74,11 +74,11 @@
 ```aura width=860 height=280
 (function() {
   var categories = [
-    { title: 'Languages', color: '#db2777', items: ['C++', 'Python', 'JavaScript'] },
-    { title: 'Frontend', color: '#ec4899', items: ['React', 'HTML', 'CSS', 'Tailwind CSS'] },
-    { title: 'Backend', color: '#9333ea', items: ['Node.js', 'Express.js'] },
-    { title: 'Database & Infra', color: '#a855f7', items: ['Supabase', 'Firebase'] },
-    { title: 'AI & Tools', color: '#f472b6', items: ['OpenAI', 'Git', 'GitHub'] },
+    { title: 'Languages', color: '#db2777', items: ['TypeScript', 'JavaScript', 'Python', 'C++'] },
+    { title: 'Frontend', color: '#ec4899', items: ['React', 'Next.js', 'Tailwind CSS', 'PWA'] },
+    { title: 'Backend', color: '#9333ea', items: ['Node.js', 'Django', 'REST APIs', 'Auth'] },
+    { title: 'Data & Infra', color: '#a855f7', items: ['MongoDB', 'Prisma', 'SQLite', 'Supabase', 'Vercel'] },
+    { title: 'AI & Tools', color: '#f472b6', items: ['RAG', 'LLM Agents', 'Gemini', 'OpenAI', 'Git'] },
   ];
   return (
     <div style={{
@@ -148,31 +148,33 @@
 (function() {
   var projects = [
     {
+      title: 'Corpus',
+      desc: 'A conversational AI tax accountant for Indian tax law. Graph-RAG over the Income Tax Act and GST rules with citation-backed answers, and programmatic checks so every calculation is exact.',
+      tags: ['Next.js', 'RAG', 'Neo4j', 'Prisma']
+    },
+    {
+      title: 'Menses',
+      desc: 'A private, offline-first cycle tracker. Data stays in the browser by default, with optional cloud sync across devices, verified accounts, and no medical claims.',
+      tags: ['Next.js', 'MongoDB', 'PWA', 'TypeScript']
+    },
+    {
       title: 'Vignette',
-      desc: 'AI-powered thumbnail generation platform designed to help creators generate high-converting thumbnails through intelligent concept generation and image synthesis.',
+      desc: 'AI-powered thumbnail generation platform that helps creators produce high-converting thumbnails through intelligent concept generation and image synthesis.',
       tags: ['React', 'Node.js', 'Supabase', 'AI APIs']
-    },
-    {
-      title: 'Bluntly',
-      desc: 'A premium, privacy-first open-source AI resume analyser and candidate matching dashboard. Built specifically to help computer science students optimize their resumes, Bluntly parses, scrubs, evaluates, and ranks resumes against real-world job descriptions.',
-      tags: ['AI', 'Full Stack']
-    },
-    {
-      title: 'Drowsiness Detection System',
-      desc: 'A real-time computer vision system that detects driver drowsiness using facial landmark analysis and eye-tracking techniques.',
-      tags: ['Python', 'OpenCV', 'Computer Vision']
     }
   ];
   var tagColors = {
     'React': '#ec4899',
+    'Next.js': '#ec4899',
     'Node.js': '#9333ea',
     'Supabase': '#a855f7',
     'AI APIs': '#db2777',
-    'AI': '#db2777',
-    'Full Stack': '#ec4899',
-    'Python': '#8b5cf6',
-    'OpenCV': '#f472b6',
-    'Computer Vision': '#a855f7'
+    'RAG': '#db2777',
+    'Neo4j': '#8b5cf6',
+    'Prisma': '#a855f7',
+    'MongoDB': '#9333ea',
+    'PWA': '#f472b6',
+    'TypeScript': '#8b5cf6'
   };
   return (
     <div style={{
