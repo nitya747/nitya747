@@ -2,7 +2,7 @@ name: Update GitHub Streak Stats
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Run daily at midnight UTC
+    - cron: '0 */3 * * *' # Every 3 hours, so today's commits show up quickly
   workflow_dispatch: # Allow manual triggering
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add .github/assets/streak-stats.svg
+          git add .github/assets/streak-stats.svg README.md README.source.md
           # Commit only if there are changes
           if ! git diff --cached --quiet; then
             git commit -m "Auto-update GitHub streak statistics [skip ci]"

@@ -49,3 +49,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" vi
 fs.mkdirSync('.github/assets', { recursive: true });
 fs.writeFileSync('.github/assets/streak-stats.svg', svg);
 console.log({ total, best, third, active });
+
+// Cache-bust the image URL in the README so GitHub's image proxy fetches the fresh card.
+const stamp = `${todayStr}-${total}-${best.n}-${third.num}`.replace(/-/g, '');
+for (const f of ['README.md', 'README.source.md']) {
+  if (!fs.existsSync(f)) continue;
+  const t = fs.readFileSync(f, 'utf8');
+  const n = t.replace(/streak-stats\.svg(\?v=[\w]+)?"/g, `streak-stats.svg?v=${stamp}"`);
+  if (n !== t) fs.writeFileSync(f, n);
+}
