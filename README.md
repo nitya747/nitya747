@@ -11,7 +11,7 @@
 <!-- GitHub Stats -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/nitya747/nitya747/main/.github/assets/streak-stats.svg?v=202612058063524" alt="Streak Stats" />
+  <img src="https://raw.githubusercontent.com/nitya747/nitya747/main/.github/assets/streak-stats.svg?v=202612068063524" alt="Streak Stats" />
 </p>
 
 <br>
